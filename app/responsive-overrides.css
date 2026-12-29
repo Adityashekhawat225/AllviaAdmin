@@ -1,0 +1,341 @@
+/* Narrow-screen layout safeguards for the admin control centre. */
+html,
+body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.adminShell,
+.adminMain,
+.adminMain > * {
+  min-width: 0;
+}
+
+.adminShell {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.adminMain {
+  overflow-x: hidden;
+}
+
+.adminHeader > div:first-child,
+.headerTools,
+.dashboardIntro > div,
+.catalogIntro > div,
+.contentIntro > div,
+.contentCard,
+.darkPanel {
+  min-width: 0;
+}
+
+.adminHeader h1,
+.catalogIntro h2,
+.contentIntro h2,
+.contentCardHead h3,
+.seoRecordTitle b,
+.seoCompactRecord b {
+  overflow-wrap: anywhere;
+}
+
+.bookingTable,
+.catalogTable,
+.analyticsPanel,
+.performancePanel,
+.serviceMix {
+  max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .adminMain {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+@media (max-width: 800px) {
+  .adminSidebar {
+    min-width: 0;
+  }
+
+  .adminMain {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .adminHeader {
+    gap: 12px;
+  }
+
+  .adminHeader > div:first-child {
+    flex: 1 1 auto;
+  }
+
+  .headerTools {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .adminSearch {
+    min-width: 0;
+  }
+
+  .darkPanel {
+    min-width: 0;
+  }
+
+  .panelHeading h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .bookingTable {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .catalogTable {
+    overflow-x: hidden;
+  }
+
+  .contentCard,
+  .seoManagerCard,
+  .hierarchyService {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .contentCardHead {
+    gap: 10px;
+  }
+
+  .contentSave {
+    flex-wrap: wrap;
+  }
+
+  .seoRecordTitle,
+  .seoCompactRecord > div:first-child,
+  .seoCompactRecord > div:nth-child(2),
+  .seoLocalityAdmin > div:first-child {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .adminSidebar {
+    width: 58px;
+    flex-basis: 58px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .adminMain {
+    padding-left: 11px;
+    padding-right: 11px;
+    padding-bottom: 24px;
+  }
+
+  .adminHeader {
+    min-height: 0;
+    margin-bottom: 18px;
+    padding: 14px 0 12px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .adminHeader h1 {
+    font-size: 21px;
+  }
+
+  .headerTools {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 7px;
+    justify-content: stretch;
+  }
+
+  .autoRefresh {
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .headerTools .adminSearch {
+    width: auto;
+    min-width: 0;
+    height: 35px;
+    padding: 0 9px;
+    justify-content: flex-start;
+  }
+
+  .headerTools .adminSearch input {
+    display: block;
+    min-width: 0;
+  }
+
+  .headerTools .iconButton {
+    display: none;
+  }
+
+  .adminAdd {
+    min-width: 0;
+    height: 35px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 10px;
+  }
+
+  .dashboardIntro,
+  .catalogIntro,
+  .contentIntro {
+    gap: 12px;
+  }
+
+  .dashboardIntro p,
+  .catalogIntro p,
+  .contentIntro p {
+    line-height: 1.45;
+  }
+
+  .statCard {
+    min-height: 126px;
+  }
+
+  .darkPanel {
+    padding: 14px;
+  }
+
+  .performancePanel,
+  .serviceMix {
+    padding: 13px;
+  }
+
+  .panelHeading {
+    gap: 9px;
+  }
+
+  .chartSummary {
+    margin-top: 18px;
+  }
+
+  .bookingChart {
+    height: 180px;
+  }
+
+  .analyticsBars {
+    gap: 5px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .contentCard,
+  .seoManagerCard,
+  .hierarchyService {
+    padding: 13px;
+  }
+
+  .contentCardHead {
+    flex-direction: column;
+  }
+
+  .contentSave {
+    width: 100%;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .contentSave > span {
+    max-width: none;
+    text-align: left;
+  }
+
+  .contentSave .adminAdd {
+    flex: 1 1 auto;
+  }
+
+  .featurePreview {
+    height: 105px;
+  }
+
+  .hierarchyServiceHead,
+  .hierarchySubHead,
+  .hierarchyChildHead {
+    align-items: flex-start;
+  }
+
+  .hierarchyPlan input {
+    width: 52px;
+  }
+
+  .seoRecordTitle,
+  .seoCompactRecord,
+  .seoLocalityAdmin {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .autoRefresh {
+    width: 28px;
+    padding-left: 8px;
+    padding-right: 8px;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .autoRefresh i {
+    flex: 0 0 auto;
+  }
+
+  .headerTools .adminAdd {
+    width: 35px;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 0;
+  }
+
+  .headerTools .adminAdd svg {
+    margin: 0;
+  }
+
+  .adminHeader h1 {
+    font-size: 19px;
+  }
+
+  .statCard {
+    padding: 14px;
+  }
+
+  .statCard > strong {
+    font-size: 23px;
+  }
+
+  .panelActions {
+    gap: 8px;
+  }
+
+  .panelActions > button {
+    max-width: 100%;
+  }
+
+  .catalogToolbar > button {
+    min-width: 0;
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

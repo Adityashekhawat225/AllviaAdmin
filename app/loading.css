@@ -1,0 +1,97 @@
+.adminPremiumSkeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #e8e8e5;
+  border-radius: 999px;
+}
+
+.adminPremiumSkeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, .82) 48%, transparent 73%);
+  animation: adminPremiumShimmer 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes adminPremiumShimmer { 100% { transform: translateX(100%); } }
+
+.adminPremiumLoading { min-height: 100svh; display: flex; background: #f6f6f4; color: #111; }
+.adminPremiumLoadingSidebar { width: 242px; flex: 0 0 242px; padding: 28px 16px; background: #111214; }
+.adminPremiumLoadingBrand { display: flex; align-items: center; gap: 9px; margin: 2px 8px 30px; }
+.adminLoadingMark { width: 27px; height: 27px; border-radius: 8px; background: #454649; }
+.adminLoadingBrandText { width: 80px; height: 13px; background: #343538; }
+.adminLoadingWorkspace { height: 34px; border-radius: 10px; background: #1b1c1e; border: 1px solid #353638; margin-bottom: 30px; }
+.adminLoadingNavGroup { margin-bottom: 25px; }
+.adminLoadingNavLabel { width: 80px; height: 8px; margin: 0 9px 13px; background: #444548; }
+.adminLoadingNavItem { height: 37px; border-radius: 10px; margin: 5px 0; background: #191a1d; }
+.adminLoadingNavItem.selected { background: #f6f6f4; }
+.adminPremiumLoadingMain { flex: 1; min-width: 0; padding: 28px clamp(22px, 4vw, 48px); }
+.adminLoadingHeader { min-height: 72px; border-bottom: 1px solid #dededb; display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+.adminLoadingHeaderActions { display: flex; align-items: center; gap: 10px; }
+.adminLoadingKicker { width: 105px; height: 8px; border-radius: 4px; background: #dcdcd9; }
+.adminLoadingTitle { width: 280px; height: 29px; border-radius: 8px; background: #d4d4d1; margin-top: 15px; }
+.adminLoadingLive { width: 125px; height: 33px; }
+.adminLoadingSearch { width: 190px; height: 36px; }
+.adminLoadingHeaderButton { width: 110px; height: 36px; border-radius: 10px; }
+.adminLoadingIntro { display: flex; align-items: flex-end; justify-content: space-between; margin: 32px 0 18px; }
+.adminLoadingIntroText { width: 330px; height: 10px; margin-top: 13px; }
+.adminLoadingStatGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.adminLoadingStatCard, .adminLoadingPanel { background: #fff; border: 1px solid #e3e3df; border-radius: 13px; }
+.adminLoadingStatCard { min-height: 139px; padding: 20px 18px; }
+.adminLoadingMetric { width: 130px; height: 29px; border-radius: 8px; background: #d4d4d1; margin: 24px 0 11px; }
+.adminLoadingMeta { width: 115px; height: 8px; }
+.adminLoadingPanels { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, .8fr); gap: 14px; margin-top: 14px; }
+.adminLoadingPanel { min-height: 330px; padding: 20px; }
+.adminLoadingPanelTitle { width: 185px; height: 21px; border-radius: 7px; background: #d4d4d1; margin-top: 13px; }
+.adminLoadingPanelTitleShort { width: 160px; }
+.adminLoadingChart { height: 205px; border-radius: 10px; margin-top: 36px; background: repeating-linear-gradient(to bottom, #f5f5f3 0, #f5f5f3 1px, transparent 1px, transparent 50px); position: relative; }
+.adminLoadingChart::after { content: ''; position: absolute; left: 3%; right: 2%; top: 48%; height: 38%; border-top: 3px solid #d6d6d3; border-radius: 50%; transform: rotate(-7deg); opacity: .75; }
+.adminLoadingDonut { width: 136px; height: 136px; border: 25px solid #e2e2df; border-radius: 50%; background: #fff; margin: 33px auto 20px; }
+.adminLoadingLegend { width: 82%; height: 9px; margin: 12px auto; }
+
+.adminDataSkeleton { min-height: 520px; }
+.adminDataSkeletonIntro { display: flex; align-items: flex-end; justify-content: space-between; margin: 18px 0 18px; }
+.adminDataSkeletonIntro > div { display: flex; flex-direction: column; gap: 12px; }
+.adminSkeletonPulse { display: block; position: relative; overflow: hidden; height: 11px; border-radius: 5px; background: #dededb; }
+.adminSkeletonPulse::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(105deg, transparent 22%, rgba(255,255,255,.82) 48%, transparent 73%); animation: adminPremiumShimmer 1.35s cubic-bezier(.4,0,.2,1) infinite; }
+.adminSkeletonPulseKicker { width: 110px; height: 8px; }
+.adminSkeletonPulseTitle { width: 265px; height: 29px; border-radius: 8px; background: #d4d4d1; }
+.adminSkeletonPulseText { width: 325px; height: 9px; }
+.adminSkeletonPulsePill { width: 126px; height: 33px; border-radius: 999px; }
+.adminDataSkeletonStats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.adminDataSkeletonStat { min-height: 139px; background: #fff; border: 1px solid #e3e3df; border-radius: 13px; padding: 20px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.adminSkeletonPulseValue { width: 130px; height: 29px; border-radius: 8px; background: #d4d4d1; margin-top: 12px; }
+.adminDataSkeletonTable { border: 1px solid #e3e3df; border-radius: 13px; background: #fff; padding: 20px; margin-top: 14px; }
+.adminSkeletonPulseHeading { width: 190px; height: 21px; border-radius: 7px; background: #d4d4d1; margin-bottom: 20px; }
+.adminDataSkeletonRow { min-height: 49px; border-top: 1px solid #eeeeeb; display: grid; grid-template-columns: 1.2fr 1fr 1fr .65fr .45fr; align-items: center; gap: 20px; }
+.adminDataSkeletonRow .adminSkeletonPulse { width: 78%; height: 9px; }
+.adminDataSkeletonRow .adminSkeletonPulseStatus { width: 56px; height: 22px; border-radius: 999px; }
+
+@media (max-width: 900px) {
+  .adminPremiumLoadingSidebar { width: 76px; flex-basis: 76px; padding-inline: 10px; }
+  .adminPremiumLoadingSidebar .adminLoadingBrandText, .adminPremiumLoadingSidebar .adminLoadingWorkspace, .adminPremiumLoadingSidebar .adminLoadingNavLabel { display: none; }
+  .adminPremiumLoadingBrand { justify-content: center; margin-inline: 0; }
+  .adminPremiumLoadingMain { padding: 20px 16px; }
+  .adminLoadingStatGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adminLoadingPanels { grid-template-columns: 1fr; }
+  .adminDataSkeletonStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .adminPremiumLoading { display: block; }
+  .adminPremiumLoadingSidebar { display: none; }
+  .adminPremiumLoadingMain { padding: 20px 12px 30px; }
+  .adminLoadingHeader { min-height: 96px; }
+  .adminLoadingHeaderActions { gap: 6px; }
+  .adminLoadingLive, .adminLoadingHeaderButton { width: 38px; }
+  .adminLoadingSearch { width: 100px; }
+  .adminLoadingTitle { width: 190px; }
+  .adminLoadingIntro .adminLoadingLive { display: none; }
+  .adminDataSkeletonIntro .adminSkeletonPulsePill { display: none; }
+  .adminDataSkeletonStats { gap: 8px; }
+  .adminDataSkeletonStat { min-height: 112px; padding: 14px 12px; }
+  .adminDataSkeletonTable { padding: 14px 10px; overflow: hidden; }
+  .adminDataSkeletonRow { min-width: 520px; }
+}
