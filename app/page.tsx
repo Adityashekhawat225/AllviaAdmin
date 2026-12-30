@@ -6,7 +6,7 @@ import AdvancedAdminView from './advanced-admin';
 
 type View = 'dashboard' | 'bookings' | 'customers' | 'categories' | 'services' | 'types' | 'plans' | 'content' | 'seo' | 'seo-tools' | 'blogs' | 'support' | 'invoices' | 'partners' | 'locations' | 'analytics' | 'team' | 'security' | 'settings';
 type AdminPermissionName = 'dashboard:read' | 'bookings:read' | 'customers:read' | 'support:read' | 'invoices:read' | 'catalog:read' | 'content:write' | 'seo:read' | 'locations:write' | 'analytics:read' | 'team:manage' | 'security:manage' | 'settings:read';
-type IconName = 'grid' | 'calendar' | 'users' | 'layers' | 'service' | 'tag' | 'briefcase' | 'pin' | 'chart' | 'settings' | 'search' | 'bell' | 'plus' | 'arrow' | 'chevron' | 'check' | 'spark';
+type IconName = 'grid' | 'calendar' | 'users' | 'layers' | 'service' | 'tag' | 'briefcase' | 'pin' | 'chart' | 'settings' | 'search' | 'bell' | 'plus' | 'arrow' | 'chevron' | 'check' | 'spark' | 'menu';
 type ManagedService = { id: string; category: string; name: string; description: string; image: string; price: string; active: boolean };
 type ManagedFeature = { id: string; eyebrow: string; title: string; description: string; cta: string; image: string; active: boolean };
 type SiteContent = { brand: string; hero: { kicker: string; title: string; emphasis: string; subtitle: string }; featured: ManagedFeature[]; services: ManagedService[] };
@@ -73,7 +73,8 @@ function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
     arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
     chevron: <path d="m7 10 5 5 5-5" />,
     check: <path d="m5 12 4 4L19 6" />,
-    spark: <path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z" />,
+     spark: <path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z" />,
+     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   };
 
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
@@ -127,8 +128,9 @@ const adminContentSeed: SiteContent = {
   ],
 };
 
-function Sidebar({ view, setView, permissions }: { view: View; setView: (view: View) => void; permissions: string[] }) {
+function Sidebar({ view, setView, permissions, mobileOpen, onClose }: { view: View; setView: (view: View) => void; permissions: string[]; mobileOpen: boolean; onClose: () => void }) {
   const [collapsed, setCollapsed] = useState(false);
+  const navigate = (nextView: View) => { setView(nextView); onClose(); };
   const logout = async () => {
     try {
       await fetch(`${API_URL}/api/admin/auth/logout`, { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': readCookie('myapp_admin_csrf') } });
@@ -136,11 +138,11 @@ function Sidebar({ view, setView, permissions }: { view: View; setView: (view: V
       window.location.replace('/login');
     }
   };
-  return <aside className={`adminSidebar ${collapsed ? 'collapsed' : ''}`}>
+  return <aside className={`adminSidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobileOpen' : ''}`}>
     <div className="adminBrand"><span className="brandMark">A</span><span>Allvia</span><small>ADMIN</small><button className="sidebarToggle" type="button" onClick={() => setCollapsed(value => !value)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Close sidebar'}>{collapsed ? '›' : '×'}</button></div>
     <div className="adminWorkspace"><span className="workspaceDot" /> Jaipur operations <Icon name="chevron" size={13} /></div>
-    <nav>{navGroups.map(group => { const items = group.items.filter(item => !viewPermissions[item.id] || permissions.includes(viewPermissions[item.id] as string)); return items.length ? <div className="navGroup" key={group.label}><p>{group.label}</p>{items.map(item => <button className={view === item.id ? 'navItem active' : 'navItem'} onClick={() => setView(item.id)} key={item.id}><Icon name={item.icon} size={16} /><span>{item.label}</span>{item.id === 'plans' && <em>12</em>}</button>)}</div> : null; })}</nav>
-    <div className="sidebarBottom"><button className={view === 'settings' ? 'navItem active' : 'navItem'} onClick={() => setView('settings')}><Icon name="settings" size={16} /><span>Settings</span></button><button className="logoutItem" onClick={logout}>Sign out</button><div className="adminUser"><span>AD</span><div><b>Admin</b><small>admin@adi.com</small></div><Icon name="chevron" size={13} /></div></div>
+     <nav>{navGroups.map(group => { const items = group.items.filter(item => !viewPermissions[item.id] || permissions.includes(viewPermissions[item.id] as string)); return items.length ? <div className="navGroup" key={group.label}><p>{group.label}</p>{items.map(item => <button className={view === item.id ? 'navItem active' : 'navItem'} onClick={() => navigate(item.id)} key={item.id}><Icon name={item.icon} size={16} /><span>{item.label}</span>{item.id === 'plans' && <em>12</em>}</button>)}</div> : null; })}</nav>
+     <div className="sidebarBottom"><button className={view === 'settings' ? 'navItem active' : 'navItem'} onClick={() => navigate('settings')}><Icon name="settings" size={16} /><span>Settings</span></button><button className="logoutItem" onClick={logout}>Sign out</button><div className="adminUser"><span>AD</span><div><b>Admin</b><small>admin@adi.com</small></div><Icon name="chevron" size={13} /></div></div>
   </aside>;
 }
 
@@ -574,6 +576,7 @@ export default function Admin() {
   const [siteContent, setSiteContent] = useState<SiteContent>(adminContentSeed);
   const [contentSaving, setContentSaving] = useState(false);
   const [contentMessage, setContentMessage] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   useEffect(() => {
     let cancelled = false;
     fetch(`${API_URL}/api/admin/auth/session`, { credentials: 'include', cache: 'no-store' })
@@ -626,5 +629,5 @@ export default function Admin() {
     }
   };
   if (!authReady) return <AdminLoadingSkeleton />;
-  return <main className="adminShell"><Sidebar view={view} setView={setView} permissions={permissions} /><section className="adminMain"><Header view={view} setView={setView} />{view === 'dashboard' ? <LiveDashboard /> : view === 'bookings' ? <LiveBookings /> : view === 'customers' ? <AdvancedAdminView view="customers" /> : view === 'support' ? <AdvancedAdminView view="support" /> : view === 'invoices' ? <AdvancedAdminView view="invoices" /> : view === 'team' ? <AdvancedAdminView view="team" /> : view === 'security' ? <AdvancedAdminView view="security" /> : view === 'seo-tools' ? <AdvancedAdminView view="seo-tools" /> : view === 'analytics' ? <LiveAnalytics /> : view === 'locations' ? <LocationCoverageView /> : view === 'settings' ? <SettingsView /> : view === 'plans' ? <ServiceHierarchyView /> : view === 'seo' ? <SeoManager /> : view === 'blogs' ? <BlogManager /> : ['categories', 'services', 'types'].includes(view) ? <CatalogView view={view} rows={catalog} onToggleStatus={toggleCatalogStatus} /> : view === 'content' ? <ContentManager content={siteContent} onChange={setSiteContent} onSave={saveContent} saving={contentSaving} message={contentMessage} /> : <Placeholder view={view} />}</section></main>;
+  return <main className="adminShell"><Sidebar view={view} setView={setView} permissions={permissions} mobileOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} /><button className="mobileMenuButton mobileMenuFloating" type="button" onClick={() => setMobileMenuOpen(value => !value)} aria-label={mobileMenuOpen ? 'Close admin navigation' : 'Open admin navigation'}><Icon name={mobileMenuOpen ? 'chevron' : 'menu'} size={18} /></button>{mobileMenuOpen && <button className="adminSidebarBackdrop" type="button" aria-label="Close admin navigation" onClick={() => setMobileMenuOpen(false)} />}<section className="adminMain"><Header view={view} setView={setView} />{view === 'dashboard' ? <LiveDashboard /> : view === 'bookings' ? <LiveBookings /> : view === 'customers' ? <AdvancedAdminView view="customers" /> : view === 'support' ? <AdvancedAdminView view="support" /> : view === 'invoices' ? <AdvancedAdminView view="invoices" /> : view === 'team' ? <AdvancedAdminView view="team" /> : view === 'security' ? <AdvancedAdminView view="security" /> : view === 'seo-tools' ? <AdvancedAdminView view="seo-tools" /> : view === 'analytics' ? <LiveAnalytics /> : view === 'locations' ? <LocationCoverageView /> : view === 'settings' ? <SettingsView /> : view === 'plans' ? <ServiceHierarchyView /> : view === 'seo' ? <SeoManager /> : view === 'blogs' ? <BlogManager /> : ['categories', 'services', 'types'].includes(view) ? <CatalogView view={view} rows={catalog} onToggleStatus={toggleCatalogStatus} /> : view === 'content' ? <ContentManager content={siteContent} onChange={setSiteContent} onSave={saveContent} saving={contentSaving} message={contentMessage} /> : <Placeholder view={view} />}</section></main>;
 }
