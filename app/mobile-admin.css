@@ -1,0 +1,731 @@
+/* Premium mobile control-centre layout. Desktop rules remain untouched. */
+@media (max-width: 800px) {
+  html,
+  body {
+    background: #f7f7f5;
+  }
+
+  .adminShell {
+    display: block;
+    min-height: 100dvh;
+    background: #f7f7f5;
+  }
+
+  .adminSidebar,
+  .adminSidebar.collapsed {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1000;
+    width: min(320px, 88vw) !important;
+    flex: 0 0 auto !important;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 18px 14px 16px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff !important;
+    color: #17181b;
+    border-right: 1px solid #e7e6e3;
+    box-shadow: 24px 0 60px rgb(17 18 20 / 18%);
+    transform: translate3d(-108%, 0, 0) !important;
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .adminSidebar.mobileOpen {
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  .adminSidebar .adminBrand,
+  .adminSidebar.collapsed .adminBrand {
+    justify-content: flex-start !important;
+    gap: 9px;
+    padding: 0 8px !important;
+    color: #17181b;
+  }
+
+  .adminSidebar .adminBrand > span:not(.brandMark),
+  .adminSidebar.collapsed .adminBrand > span:not(.brandMark),
+  .adminSidebar .adminBrand small,
+  .adminSidebar.collapsed .adminBrand small {
+    display: inline !important;
+  }
+
+  .adminSidebar .adminBrand small,
+  .adminSidebar.collapsed .adminBrand small {
+    margin-left: auto;
+    color: #7b61d1;
+  }
+
+  .adminSidebar .brandMark,
+  .adminSidebar.collapsed .brandMark {
+    flex: 0 0 31px;
+    width: 31px;
+    height: 31px;
+    background: #171d36;
+    border-color: #171d36;
+    color: #fff;
+  }
+
+  .adminSidebar .sidebarToggle,
+  .adminSidebar.collapsed .sidebarToggle {
+    position: static !important;
+    display: grid !important;
+    width: 30px;
+    height: 30px;
+    margin-left: 2px;
+    border-color: #dededb;
+    border-radius: 10px;
+    background: #fafaf8;
+    color: #555861;
+    font-size: 16px;
+  }
+
+  .adminSidebar .adminWorkspace,
+  .adminSidebar.collapsed .adminWorkspace {
+    display: flex !important;
+    height: 39px;
+    margin: 22px 3px 24px;
+    padding: 0 11px;
+    border-color: #e3e2df;
+    background: #fafaf8;
+    color: #5f6470;
+    font-size: 10px;
+  }
+
+  .adminSidebar .adminWorkspace svg {
+    color: #747985;
+  }
+
+  .adminSidebar .navGroup,
+  .adminSidebar.collapsed .navGroup {
+    margin-bottom: 20px;
+  }
+
+  .adminSidebar .navGroup > p,
+  .adminSidebar.collapsed .navGroup > p {
+    display: block !important;
+    margin: 0 11px 8px;
+    color: #96909f;
+    font-size: 9px;
+    letter-spacing: 1.45px;
+  }
+
+  .adminSidebar .navItem,
+  .adminSidebar.collapsed .navItem {
+    justify-content: flex-start !important;
+    gap: 12px;
+    min-height: 43px;
+    margin: 3px 0;
+    padding: 0 12px !important;
+    border-radius: 12px;
+    color: #596273;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .adminSidebar .navItem span,
+  .adminSidebar.collapsed .navItem span,
+  .adminSidebar .navItem em,
+  .adminSidebar.collapsed .navItem em {
+    display: inline !important;
+  }
+
+  .adminSidebar .navItem svg,
+  .adminSidebar.collapsed .navItem svg {
+    flex: 0 0 18px;
+    color: #687796;
+  }
+
+  .adminSidebar .navItem:hover,
+  .adminSidebar.collapsed .navItem:hover {
+    background: #f5f2ff;
+    color: #5a43b5;
+    transform: none;
+  }
+
+  .adminSidebar .navItem.active,
+  .adminSidebar.collapsed .navItem.active {
+    background: #eee9ff;
+    color: #5b43bf;
+    box-shadow: none;
+  }
+
+  .adminSidebar .navItem.active svg,
+  .adminSidebar.collapsed .navItem.active svg {
+    color: #674fd0;
+  }
+
+  .adminSidebar .navItem em,
+  .adminSidebar.collapsed .navItem em {
+    margin-left: auto;
+    border-color: #d9d1f6;
+    color: #6754af;
+    background: #f8f6ff;
+  }
+
+  .adminSidebar .sidebarBottom,
+  .adminSidebar.collapsed .sidebarBottom {
+    padding-top: 14px;
+    border-color: #e7e6e3;
+  }
+
+  .adminSidebar .logoutItem,
+  .adminSidebar.collapsed .logoutItem {
+    display: block !important;
+    padding: 10px 12px;
+    color: #777d89;
+  }
+
+  .adminSidebar .adminUser,
+  .adminSidebar.collapsed .adminUser {
+    justify-content: flex-start !important;
+    padding: 14px 8px 0;
+    border-color: #e7e6e3;
+  }
+
+  .adminSidebar .adminUser div,
+  .adminSidebar.collapsed .adminUser div,
+  .adminSidebar .adminUser > svg,
+  .adminSidebar.collapsed .adminUser > svg {
+    display: flex !important;
+  }
+
+  .adminSidebar .adminUser > span,
+  .adminSidebar.collapsed .adminUser > span {
+    background: #171d36;
+  }
+
+  .mobileMenuFloating {
+    display: grid !important;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1100;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #20263d;
+    border-radius: 13px;
+    background: #171d36;
+    color: #fff;
+    box-shadow: 0 10px 24px rgb(23 29 54 / 22%);
+  }
+
+  .mobileMenuFloating:active {
+    transform: scale(.96);
+  }
+
+  .adminSidebarBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: block !important;
+    background: rgb(18 20 28 / 34%);
+    backdrop-filter: blur(3px);
+  }
+
+  .adminMain {
+    width: 100%;
+    padding: 0 14px 32px !important;
+    overflow-x: hidden;
+  }
+
+  .adminHeader {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 20px;
+    padding: 68px 0 16px !important;
+    display: block;
+    border-bottom-color: #e4e3e0;
+  }
+
+  .adminHeader h1 {
+    margin-top: 8px;
+    font-size: 23px;
+    letter-spacing: -.8px;
+  }
+
+  .headerTools {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'sync notice add' 'search search search';
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .headerTools .autoRefresh {
+    grid-area: sync;
+    justify-self: start;
+    max-width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    background: #fff;
+    border-color: #dfdedb;
+  }
+
+  .headerTools .adminSearch {
+    grid-area: search;
+    width: 100% !important;
+    height: 42px;
+    background: #fff;
+    border-color: #dfdedb;
+  }
+
+  .headerTools .notificationWrap {
+    grid-area: notice;
+  }
+
+  .headerTools .iconButton {
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border-color: #dfdedb;
+  }
+
+  .headerTools .adminAdd {
+    grid-area: add;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 0;
+  }
+
+  .headerTools .adminAdd svg {
+    margin: 0;
+  }
+
+  .dashboardIntro {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .statCard {
+    min-height: 126px;
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .statCard > strong {
+    margin: 15px 0 10px;
+    font-size: 23px;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .darkPanel {
+    border-radius: 14px;
+  }
+
+  .notificationTray {
+    position: fixed;
+    top: 58px;
+    right: 14px;
+    left: 14px;
+    width: auto;
+    max-height: 60dvh;
+    overflow-y: auto;
+  }
+}
+
+/* SEO Control Centre: premium light workspace styles, scoped to this view only. */
+.seoControlPage {
+  color: #17181b;
+}
+
+.seoControlPage .advancedIntro h2 {
+  color: #111214;
+}
+
+.seoControlPage .advancedIntro p {
+  color: #626672;
+}
+
+.seoControlPage .advancedStats > div,
+.seoControlPage .advancedCard {
+  border-color: #e3e2df;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(17 18 20 / 6%);
+}
+
+.seoControlPage .advancedStats > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.seoControlPage .advancedStats > div::after {
+  position: absolute;
+  right: 15px;
+  bottom: -18px;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgb(111 91 198 / 15%);
+  border-radius: 50%;
+  content: '';
+}
+
+.seoControlPage .advancedStats small {
+  color: #777d89;
+}
+
+.seoControlPage .advancedStats b {
+  color: #17181b;
+}
+
+.seoControlPage .advancedCardHeader h3 {
+  color: #17181b;
+}
+
+.seoControlPage .panelEyebrow {
+  color: #6f5bc6;
+}
+
+.seoControlPage .googlePreview {
+  border-color: #e5e4e1;
+  background: #fbfbfa;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.seoControlPage .googlePreview span {
+  color: #25834a;
+}
+
+.seoControlPage .googlePreview b {
+  color: #1558b0;
+  font-size: 16px;
+}
+
+.seoControlPage .googlePreview small {
+  color: #626872;
+}
+
+.seoControlPage .advancedSubheading {
+  color: #17181b;
+}
+
+.seoControlPage .advancedSubheading small {
+  color: #777d89;
+}
+
+.seoControlPage .seoPageList {
+  overflow: auto;
+  border: 1px solid #ecebe8;
+  border-radius: 10px;
+  background: #fbfbfa;
+}
+
+.seoControlPage .advancedSeoRow {
+  border-top-color: #ecebe8;
+  color: #17181b;
+}
+
+.seoControlPage .advancedSeoRow:first-child {
+  border-top: 0;
+}
+
+.seoControlPage .advancedSeoRow:hover,
+.seoControlPage .advancedSeoRow.selected {
+  background: #f4f1ff;
+}
+
+.seoControlPage .advancedSeoRow b {
+  color: #17181b;
+}
+
+.seoControlPage .advancedSeoRow small {
+  color: #777d89;
+}
+
+.seoControlPage .advancedSeoRow strong {
+  color: #18794e;
+}
+
+.seoControlPage .advancedSeoRow strong.mid {
+  color: #a05a00;
+}
+
+.seoControlPage .advancedSeoRow strong.bad {
+  color: #b33440;
+}
+
+.seoControlPage .advancedInfoRows > div,
+.seoControlPage .advancedLinkSuggestion,
+.seoControlPage .advancedHistoryRow {
+  border-color: #ecebe8;
+}
+
+.seoControlPage .advancedInfoRows span {
+  color: #777d89;
+}
+
+.seoControlPage .advancedInfoRows b {
+  color: #30343b;
+}
+
+.seoControlPage .advancedLinkSuggestion b,
+.seoControlPage .advancedHistoryRow b {
+  color: #17181b;
+}
+
+.seoControlPage .advancedLinkSuggestion small,
+.seoControlPage .advancedHistoryRow small {
+  color: #777d89;
+}
+
+.seoControlPage .advancedForm label {
+  color: #565b66;
+}
+
+.seoControlPage .advancedInput,
+.seoControlPage .advancedSelect {
+  border-color: #d8d7d3;
+  background: #fff;
+  color: #17181b;
+}
+
+.seoControlPage .advancedInput::placeholder {
+  color: #999da5;
+}
+
+.seoControlPage .advancedInput:focus,
+.seoControlPage .advancedSelect:focus {
+  border-color: #6f5bc6;
+  box-shadow: 0 0 0 3px rgb(111 91 198 / 14%);
+}
+
+.seoControlPage .advancedPrimary {
+  background: #17181b;
+  color: #fff;
+  box-shadow: 0 8px 18px rgb(17 18 20 / 12%);
+}
+
+.seoControlPage .advancedPrimary:hover {
+  background: #34363d;
+}
+
+.seoControlPage .advancedLinkButton {
+  color: #5a43b5;
+  font-weight: 650;
+}
+
+.seoControlPage .advancedLinkButton:hover {
+  color: #3f2d91;
+}
+
+.seoControlPage .advancedError {
+  border-color: #f0c8ca;
+  background: #fff2f2;
+  color: #b33440;
+}
+
+@media (max-width: 650px) {
+  .seoControlPage .advancedStats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .seoControlPage .advancedForm.inline {
+    grid-template-columns: 1fr;
+  }
+
+  .seoControlPage .advancedForm.inline .advancedPrimary {
+    grid-column: auto;
+  }
+
+  .seoControlPage .advancedInfoRows b {
+    max-width: 58%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .seoControlPage .advancedPrimary,
+  .seoControlPage .advancedSelect,
+  .seoControlPage .advancedInput {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 360px) {
+  .adminMain {
+    padding-left: 11px !important;
+    padding-right: 11px !important;
+  }
+
+  .adminHeader {
+    padding-top: 64px !important;
+  }
+
+  .statGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerTools .autoRefresh {
+    max-width: 120px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+/* Team & permissions: keep the access-control surface readable on the light admin theme. */
+.teamPermissionsPage {
+  color: #17181b;
+}
+
+.teamPermissionsPage .advancedIntro h2 {
+  color: #111214;
+}
+
+.teamPermissionsPage .advancedIntro p {
+  color: #626672;
+}
+
+.teamPermissionsPage .advancedCard {
+  background: #fff;
+  border-color: #e3e2df;
+  box-shadow: 0 14px 34px rgb(17 18 20 / 6%);
+}
+
+.teamPermissionsPage .advancedCardHeader h3 {
+  color: #17181b;
+}
+
+.teamPermissionsPage .panelEyebrow {
+  color: #6f5bc6;
+}
+
+.teamPermissionsPage .advancedTeamRow,
+.teamPermissionsPage .advancedPermissionPicker fieldset {
+  border-color: #ecebe8;
+}
+
+.teamPermissionsPage .advancedTeamRow b {
+  color: #17181b;
+}
+
+.teamPermissionsPage .advancedTeamRow small {
+  color: #747985;
+}
+
+.teamPermissionsPage .advancedAvatar {
+  border-color: #d9d5ed;
+  background: #f5f2ff;
+  color: #5a43b5;
+}
+
+.teamPermissionsPage .advancedStatusPill {
+  border-color: #d9d5ed;
+  background: #f8f6ff;
+  color: #5a43b5;
+}
+
+.teamPermissionsPage .advancedLinkButton {
+  color: #5a43b5;
+  font-weight: 650;
+}
+
+.teamPermissionsPage .advancedLinkButton:hover {
+  color: #3f2d91;
+}
+
+.teamPermissionsPage .advancedForm label {
+  color: #565b66;
+}
+
+.teamPermissionsPage .advancedInput,
+.teamPermissionsPage .advancedSelect {
+  border-color: #d8d7d3;
+  background: #fff;
+  color: #17181b;
+}
+
+.teamPermissionsPage .advancedInput::placeholder {
+  color: #999da5;
+}
+
+.teamPermissionsPage .advancedInput:focus,
+.teamPermissionsPage .advancedSelect:focus {
+  border-color: #6f5bc6;
+  box-shadow: 0 0 0 3px rgb(111 91 198 / 14%);
+}
+
+.teamPermissionsPage .advancedPermissionNote,
+.teamPermissionsPage .advancedPermissionPicker {
+  border-color: #e3e0f2;
+  background: #faf9ff;
+  color: #555b68;
+}
+
+.teamPermissionsPage .advancedPermissionPickerHead {
+  border-color: #e8e5f3;
+  color: #17181b;
+}
+
+.teamPermissionsPage .advancedPermissionPickerHead small,
+.teamPermissionsPage .advancedPermissionPicker legend {
+  color: #777d89;
+}
+
+.teamPermissionsPage .advancedPermissionOption,
+.teamPermissionsPage .advancedPermissionOption span {
+  color: #444a56 !important;
+}
+
+.teamPermissionsPage .advancedPermissionOption input {
+  accent-color: #6f5bc6;
+}
+
+.teamPermissionsPage .advancedPrimary {
+  background: #17181b;
+  color: #fff;
+  box-shadow: 0 8px 18px rgb(17 18 20 / 12%);
+}
+
+.teamPermissionsPage .advancedPrimary:hover {
+  background: #34363d;
+}
+
+.teamPermissionsPage .advancedError {
+  border-color: #f0c8ca;
+  background: #fff2f2;
+  color: #b33440;
+}
+
+@media (max-width: 800px) {
+  .teamPermissionsPage .advancedCard {
+    padding: 15px;
+  }
+
+  .teamPermissionsPage .advancedTeamRow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+
+  .teamPermissionsPage .advancedTeamRow > span:nth-child(3),
+  .teamPermissionsPage .advancedTeamRow > button {
+    grid-column: 2;
+  }
+
+  .teamPermissionsPage .advancedTeamRow > span:nth-child(3) {
+    align-items: flex-start;
+  }
+
+  .teamPermissionsPage .advancedTeamRow > button {
+    justify-self: start;
+    padding: 4px 0;
+  }
+
+  .teamPermissionsPage .advancedInput,
+  .teamPermissionsPage .advancedSelect,
+  .teamPermissionsPage .advancedPrimary {
+    min-height: 42px;
+  }
+}

@@ -10,6 +10,7 @@ import './location-management.css';
 import './settings.css';
 import './login/login.css';
 import './advanced-admin.css';
+import './mobile-admin.css';
 
 import type {Viewport} from 'next';
 
